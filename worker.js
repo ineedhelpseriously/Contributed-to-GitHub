@@ -34,7 +34,7 @@ async function search({login,kind,page}) {
     if (!repo || repo.split('/')[0].toLowerCase()===login.toLowerCase() ||
         !x.html_url.startsWith('https://github.com/')) continue;
     items.push({repo,url:x.html_url,title:x.title || x.commit?.message.split('\n')[0] || x.sha,
-      date:x.updated_at || x.commit?.committer?.date, merged:!!x.pull_request?.merged_at});
+      date:x.updated_at || x.commit?.committer?.date, closed:x.state==='closed', merged:!!x.pull_request?.merged_at});
   }
   const data = {items,total:json.total_count,partial:json.incomplete_results};
   if(cache.size>=40) cache.delete(cache.keys().next().value);

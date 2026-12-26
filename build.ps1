@@ -30,5 +30,7 @@ foreach ($target in 'chromium','firefox','safari') {
     }
   } finally { $zip.Dispose() }
   Move-Item -LiteralPath $temp -Destination $dest -Force
-  Write-Output $dest
+  $unpacked=Join-Path $Destination $target
+  [IO.Compression.ZipFile]::ExtractToDirectory($dest,$unpacked,$true)
+  Write-Output $unpacked
 }

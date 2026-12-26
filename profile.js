@@ -35,8 +35,19 @@ function mount() {
     article{padding:19px 0;border-top:1px solid var(--line)}
     a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}
     header a{font-size:19px;font-weight:600}header small{margin-left:auto}
-    summary{margin-top:6px;width:fit-content}details a{display:block;padding:5px 0}
-    b{color:var(--fgColor-success,#238636);font-size:12px;margin-right:6px}
+    summary{margin-top:6px;width:fit-content}
+    .activity{display:flex;align-items:baseline;gap:10px;padding:5px 0;line-height:1.5}
+    summary+.activity{margin-top:7px}
+    .activity a{min-width:0}
+    .tags{display:flex;flex-wrap:wrap;gap:4px;flex:none;width:100px}
+    .tag{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:20px;white-space:nowrap;font-size:12px;line-height:18px;font-weight:600;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 9%,transparent)}
+    .tag svg{align-self:center}
+    .commits{color:var(--fgColor-muted,light-dark(#59636e,#9198a1))}
+    .pulls{color:var(--fgColor-open,var(--fgColor-success,light-dark(#1a7f37,#3fb950)))}
+    .closed{color:var(--fgColor-closed,var(--fgColor-danger,light-dark(#d1242f,#f85149)))}
+    .merged{color:var(--fgColor-done,light-dark(#8250df,#ab7df8))}
+    .issues{color:var(--fgColor-accent,light-dark(#0969da,#4493f8))}
+    .reviews{color:var(--fgColor-attention,light-dark(#9a6700,#d29922))}
     .notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #388bfd75;border-radius:7px;background:#388bfd14;padding:13px 16px;margin:16px 0;line-height:1.6}
     .notice span{flex:1;min-width:180px}
     .notice strong{display:block}
@@ -101,6 +112,26 @@ function mount() {
     parent.append(node);
     return node;
   };
+  // Use the search that matched the person, not just the linked object's type.
+  const badges={
+    commits:['Commit','M1 8h3m8 0h3M4 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0'],
+    issues:['Issue','M1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0M7 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0'],
+    reviews:['PR review','M3 2h10q1 0 1 1v7q0 1-1 1H8l-4 3v-3H3q-1 0-1-1V3q0-1 1-1M5 6.5l2 2 4-4'],
+    pulls:['PR','M3 5v6M9 3h2q2 0 2 2v6M11 1 9 3l2 2M1 3a2 2 0 1 0 4 0 2 2 0 1 0-4 0M1 13a2 2 0 1 0 4 0 2 2 0 1 0-4 0M11 13a2 2 0 1 0 4 0 2 2 0 1 0-4 0'],
+    merged:['Merged PR','M3 5v6M3 5q2 6 8 6M1 3a2 2 0 1 0 4 0 2 2 0 1 0-4 0M1 13a2 2 0 1 0 4 0 2 2 0 1 0-4 0M11 11a2 2 0 1 0 4 0 2 2 0 1 0-4 0'],
+    closed:['Closed PR','M3 5v6M1 3a2 2 0 1 0 4 0 2 2 0 1 0-4 0M1 13a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 5l5 5m0-5-5 5']
+  };
+  function badge(parent,type){
+    const [label,d]=badges[type];
+    const tag=add(parent,'span',label);
+    tag.className='tag '+type;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    for(const [key,value] of Object.entries({width:14,height:14,viewBox:'0 0 16 16',fill:'none',stroke:'currentColor','stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':true})) svg.setAttribute(key,value);
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    path.setAttribute('d',d);
+    svg.append(path);
+    tag.prepend(svg);
+  }
   async function render(){
     const rev=++revision;
     const groups=new Map();
@@ -126,9 +157,12 @@ function mount() {
       const details=add(article,'details','');
       add(details,'summary',items.length+' '+(items.length===1?'result':'results'));
       for(const item of items){
-        const link=add(details,'a',item.title);
-        link.href=item.url;
-        if(item.merged) link.prepend(add(document.createDocumentFragment(),'b','Merged'));
+        const row=add(details,'div','');
+        row.className='activity';
+        const tags=add(row,'span','');
+        tags.className='tags';
+        for(const type of item.types) badge(tags,type);
+        add(row,'a',item.title).href=item.url;
       }
     }
     $('#feedback').hidden=!order.length && !busy && !records.size && !warning && !partial && !pending.length;
@@ -169,7 +203,12 @@ function mount() {
         return;
       }
       partial ||= result.partial;
-      for(const item of result.items) records.set(item.url,item);
+      for(const item of result.items){
+        const type=kind==='pulls' ? (item.merged?'merged':item.closed?'closed':'pulls') : kind;
+        const types=records.get(item.url)?.types || new Set();
+        types.add(type);
+        records.set(item.url,{...item,types});
+      }
       if(page*100<Math.min(result.total,1000)) next.push({kind,page:page+1});
     });
     pending=[...failed,...next];
