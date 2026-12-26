@@ -61,3 +61,11 @@ Run the build first. Install Playwright, selenium-webdriver and adm-zip in a sep
 - For the first two tests, pass explicit browser names and set EDGE_EXE, BRAVE_EXE, OPERA_EXE and VIVALDI_EXE as needed. VIVALDI_BASIC=1 runs without the custom Vivaldi interface.
 
 These tests do not authorize an account. WebKit checks do not establish Safari extension compatibility.
+
+## Dashboard
+
+On GitHub Home, use the dropdown in the left sidebar to switch from **Top repositories** to **Latest contributions**. Select a name to open its repository. The original list stays the default. No dashboard search runs until you choose Latest contributions.
+
+The list shows up to ten repositories outside your own account from the first 100 results per activity type. It uses creation dates for authored issues and pull requests, committer dates for commits, and the reviewed pull request’s last update as an approximation for review activity. Visibility restrictions, indexing and search limits can affect the list.
+
+Run `node tests/dashboard.cjs` alongside the other regression tests. See the [privacy policy](PRIVACY.md).

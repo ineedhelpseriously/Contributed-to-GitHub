@@ -7,13 +7,14 @@ const filters = {
   commits: ['commits','author:','']
 };
 const cache = new Map();
-async function search({login,kind,page}) {
+async function search({login,kind,page,recentOnly=false}) {
   if (!/^[a-z0-9-]{1,39}$/i.test(login) || !Object.hasOwn(filters,kind) ||
       !Number.isInteger(page) || page<1 || page>10) throw Error('Invalid search');
   const [endpoint,qualifier,type] = filters[kind];
+  const created=recentOnly && (kind==="issues" || kind==="pulls");
   const query = new URLSearchParams({
     q: qualifier+login+' '+type+' -user:'+login,
-    per_page:100, page, sort:endpoint==='issues'?'updated':'committer-date',order:'desc'
+    per_page:100, page, sort:created?'created':endpoint==='issues'?'updated':'committer-date',order:'desc'
   });
   const url = 'https://api.github.com/search/'+endpoint+'?'+query;
   const auth=await session();
@@ -34,7 +35,7 @@ async function search({login,kind,page}) {
     if (!repo || repo.split('/')[0].toLowerCase()===login.toLowerCase() ||
         !x.html_url.startsWith('https://github.com/')) continue;
     items.push({repo,url:x.html_url,title:x.title || x.commit?.message.split('\n')[0] || x.sha,
-      date:x.updated_at || x.commit?.committer?.date, closed:x.state==='closed', merged:!!x.pull_request?.merged_at});
+      date:created?x.created_at:x.updated_at || x.commit?.committer?.date, closed:x.state==='closed', merged:!!x.pull_request?.merged_at});
   }
   const data = {items,total:json.total_count,partial:json.incomplete_results};
   if(cache.size>=40) cache.delete(cache.keys().next().value);
@@ -73,6 +74,10 @@ ext.runtime.onMessage.addListener((msg,sender,reply)=>{
     return true;
   }
   if(!sender.url?.startsWith('https://github.com/')) return;
+  if(msg.action==='recent'){
+    recent(msg.login).then(reply,e=>reply({error:e.message}));
+    return true;
+  }
   if(msg.action==='account'){
     account(msg.signin?'#signin':'').then(()=>reply({}));
     return true;
@@ -90,3 +95,23 @@ async function order(rows,mode) {
   return rows.sort((a,b)=>compare(a.count,a.time,b.count,b.time,mode==='count'?1:0)).map(x=>x.repo);
 }
 
+
+async function recent(login){
+  if(!/^[a-z0-9-]{1,39}$/i.test(login)) throw Error('Invalid account.');
+  const auth=await session();
+  if(auth && auth.login.toLowerCase()!==login.toLowerCase()) throw Error('Sign in to the extension with your dashboard account.');
+  const groups=await Promise.allSettled(['pulls','reviews','issues','commits'].map(kind=>search({login,kind,page:1,recentOnly:true})));
+  const dates=new Map();
+  for(const group of groups){
+    if(group.status!=='fulfilled') continue;
+    for(const item of group.value.items){
+      if(!/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(item.repo)) continue;
+      dates.set(item.repo,Math.max(dates.get(item.repo)||0,Date.parse(item.date)||0));
+    }
+  }
+  if(!dates.size && groups.some(g=>g.status==='rejected')){
+    if(groups.some(g=>g.reason?.message.includes('422'))) throw Error('GitHub limited profile visibility. Try signing in from the extension icon.');
+    throw Error('Could not load contributions. Try again later.');
+  }
+  return {names:[...dates].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([name])=>name)};
+}

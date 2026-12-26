@@ -1,6 +1,6 @@
 param([string]$Destination = (Join-Path $PSScriptRoot 'builds'))
 $ErrorActionPreference = 'Stop'
-$files = 'account.html','account.js','profile.js','worker.js','rank.wasm','icons/merge-16.png','icons/merge-32.png','icons/merge-48.png','icons/merge-128.png'
+$files = 'account.html','account.js','profile.js','dashboard.js','worker.js','rank.wasm','icons/merge-16.png','icons/merge-32.png','icons/merge-48.png','icons/merge-128.png'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [void][IO.Directory]::CreateDirectory($Destination)
 foreach ($target in 'chromium','firefox','safari') {
