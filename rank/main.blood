@@ -1,0 +1,7 @@
+namespace rank
+
+@export("compare")
+pub fn compare(count_a: i32, day_a: i32, count_b: i32, day_b: i32, by_count: i32) -> i32 {
+    if by_count == 1 && count_a != count_b { count_b - count_a }
+    else { day_b - day_a }
+}

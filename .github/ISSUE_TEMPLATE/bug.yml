@@ -1,0 +1,34 @@
+name: Bug report
+description: Report missing contributions or a problem with the extension.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Please leave out tokens, private repositories and personal details.
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+      description: Include the selected activity filter and a public example if available.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to see?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      placeholder: |
+        1. Open a GitHub profile.
+        2. Select Repositories and then Contributed.
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Chrome and extension versions

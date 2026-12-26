@@ -1,0 +1,6 @@
+Package {
+    name: "rank"
+    entry: "rank.compare"
+    caps: []
+    ffi: Ffi { symbols: ["compare"] }
+}
