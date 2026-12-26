@@ -1,71 +1,45 @@
-# <img src="icons/merge-48.png" width="36" alt=""> Contributed to GitHub
+# <img src="icons/merge-48.png" width="40" align="absmiddle" alt=""> Contributed to GitHub
 
-Browse public GitHub contributions grouped by repository. Signing in is optional.
+**Find the projects people work on beyond the repositories they own.**
 
-## Browser builds
+Open a GitHub profile, choose **Repositories → Contributed**, and expand a project to see the work behind it. Each result links to the original commit, issue or pull request.
 
-Run `pwsh -File ./build.ps1` in this folder. Stable unpacked folders in `builds/chromium`, `builds/firefox` and `builds/safari` refresh in place. Each ZIP under `builds/` contains the extension manifest at its root. The build uses the bundled Blood WebAssembly module and requires no network access.
+[Try a profile after installation](https://github.com/sindresorhus?tab=repositories#contributed) · [Privacy](PRIVACY.md) · [Report a bug](https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues/new?template=bug.yml)
 
-| Package | Desktop browser | Desktop checks |
-| --- | --- | --- |
-| chromium | Chrome for Testing, Edge, Brave, Opera | Welcome screen, simulated sign-in and sign-out, live guest results |
-| chromium | Vivaldi | Same checks with the custom Vivaldi interface disabled. Normal browser startup remains unverified |
-| firefox | Firefox 142+ | Temporary installation in Firefox 162, welcome tab, live guest results, simulated sign-in and tab closure, Mozilla lint |
-| safari | Safari | WebKit layout checks with simulated extension APIs only. Requires Apple packaging and device testing |
+![Example of the Contributed tab with labeled activity](store/profile.png)
 
-The ZIPs are development builds. No store signatures are included. Real account approval, private data access and mobile browser support have not been verified.
+## Two places to find work
 
-### Try it locally
+| Where | What you can do |
+| --- | --- |
+| **Profile → Repositories** | Switch between **Owned** and **Contributed**. Filter by repository name, activity type or merged PRs. Sort loaded projects by recency or activity count. |
+| **Home → left sidebar** | Switch **Top repositories** to **Latest contributions**. Open any of the ten most recent matching projects in one click. Switch back for GitHub’s original list. |
 
-Use the matching unpacked folder. Firefox users can open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select the extracted manifest. For Safari use Apple's [packaging guide](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari) and test site permissions, sign-in and clipboard behavior on a supported device.
+**All** combines commits, pull requests, issues and reviews. Colored labels distinguish merged and closed PRs. Reviewing someone else’s PR still counts as a review after it merges.
 
-In chrome://extensions enable Developer mode and choose Load unpacked. Pick the directory containing manifest.json. Refresh existing tabs. Visit https://github.com/sindresorhus?tab=repositories and choose Contributed. Expand a result count to inspect activity. Choose Owned to return to GitHub.
+## Try it locally
 
-Expand a repository to see activity badges. Commits are gray, PRs green, merged PRs purple, closed unmerged PRs red, issues blue and PR reviews amber. A review remains a review even when the author merges the PR.
+1. Download the [source](https://github.com/ineedhelpseriously/Contributed-to-GitHub/archive/refs/heads/main.zip) or clone this repository. Extract the archive if necessary.
+2. In Chrome, Edge, Brave or Opera, open the extensions manager, enable developer mode and choose **Load unpacked**. Select the project folder containing `manifest.json`.
+3. For Firefox 142+, run `pwsh -File ./build.ps1`. In `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `builds/firefox/manifest.json`.
+4. Refresh existing GitHub tabs. Choose **Continue as guest** to browse public results.
 
-Search and sort apply to loaded results. Contributed opens on All, sorted by most recent update. All combines public pull requests, issues, reviewed PRs and commits, counting each URL once. Each type loads independently. Public GitHub Search returns up to 1,000 matches per query, 100 at a time. Reviews show reviewed PRs. PR and issue dates reflect last update, commits use committer dates. Search indexing and rate limits apply. If limited, wait and retry.
+The build script refreshes the unpacked folders in place. These are development builds. Firefox temporary installs last until the browser restarts.
 
 ## Optional GitHub sign-in
 
-The welcome tab opens on first installation. Choose **No, continue as guest** for public data. Use the merge icon or the reminder under **Contributed** to sign in later.
+Open the merge icon in the toolbar and choose **Sign in with GitHub**. The extension tries to copy a one-time code. Paste it on GitHub and approve only the request you initiated. Never share that code. Select **Continue** to open your contributions.
 
-1. Choose **Yes, sign in with GitHub**. Keep the extension tab open.
-2. The extension tries to copy the one-time code to your clipboard, replacing its previous contents. It never reads your clipboard. Open GitHub from the code screen and paste with Ctrl+V or ⌘V. If copying is blocked, use **Copy code** or copy it manually. Only approve **Contributed to GitHub**. Never share your code.
-3. After approval, the extension closes the GitHub device tab it opened if it is still on the device page. On the **You’re all set!** screen, choose **Continue** to open your own **Repositories → Contributed** view. For private data, choose repositories on GitHub and refresh the profile after installation. The app requests read-only access to contents, metadata, issues and pull requests. Organization approval may be required. Signing in cannot reveal activity outside your permissions.
+For private results, install the GitHub App on selected repositories. It requests read-only access to metadata, code, issues and pull requests. Both you and the app must have access. Sign out from the toolbar before switching accounts. [How data is handled](PRIVACY.md)
 
-## Privacy
+## Understanding the results
 
-The extension sends searches for the selected profile to GitHub. Guest searches use no credentials and are cached in memory for up to five minutes. Signed-in searches use a GitHub App token and skip this cache. Results are shown under Contributed for the extension account, which may differ from the GitHub website account. Sign out with the merge icon before sharing your screen or switching users.
+GitHub search limits each query to 1,000 matches. Results load 100 at a time and can be incomplete because of indexing, visibility or rate limits. Profile dates use issue and PR updates or commit dates. The dashboard samples up to 100 items per activity type and uses creation dates for authored issues and PRs. Review recency uses the PR’s last update as an approximation.
 
-The token is kept in browser session storage until expiration, sign-out or browser shutdown. Signing out clears local access. You can also revoke authorization or manage installations on GitHub from the account screen. No analytics or external backend.
+## Source and permissions
 
-## Development
+The extension uses JavaScript and a [Blood sorting module](rank/main.blood) compiled to WebAssembly. [Build and test notes](DEVELOPMENT.md)
 
-JavaScript handles browser integration. rank/main.blood implements sorting, compiled with Blood 0.0.23 into bundled rank.wasm. To rebuild from rank/ with Blood and LLVM WebAssembly tools on PATH run
+Read the [custom source-available license](LICENSE) before modifying anything. [Request approval](https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues/new?template=permission.yml) and wait for written permission **before editing**, including private changes. Do not submit project code to Claude, use Claude for modifications or train Claude on the project. Third-party components retain their own terms.
 
-    blood build --emit cdylib --target wasm32-unknown-unknown -o ../rank.wasm
-
-After edits reload the extension and refresh GitHub.
-
-## Feedback
-
-[Report a bug](https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues/new?template=bug.yml) or [check existing issues](https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues). Please omit private information. To propose a fix, fork the project and open a pull request describing what changed and how you tested it.
-
-## Regression tests
-
-Run the build first. Install Playwright, selenium-webdriver and adm-zip in a separate Node test directory on NODE_PATH, with Playwright Chromium, Firefox and WebKit installed. Set GECKODRIVER to the path to geckodriver.
-
-- `node tests/badges.cjs` tests the six filters with fixture data in Chromium, Firefox and WebKit, including narrow layouts and dark and light colors.
-- `node tests/sign-in.cjs` checks simulated authorization, device tab cleanup and Continue in Chrome for Testing. Set TEST_NAVIGATED=1 to check that unrelated tabs stay open.
-- `node tests/firefox.cjs` checks simulated sign-in and tab cleanup using a disposable instrumented copy of the Firefox package.
-- For the first two tests, pass explicit browser names and set EDGE_EXE, BRAVE_EXE, OPERA_EXE and VIVALDI_EXE as needed. VIVALDI_BASIC=1 runs without the custom Vivaldi interface.
-
-These tests do not authorize an account. WebKit checks do not establish Safari extension compatibility.
-
-## Dashboard
-
-On GitHub Home, use the dropdown in the left sidebar to switch from **Top repositories** to **Latest contributions**. Select a name to open its repository. The original list stays the default. No dashboard search runs until you choose Latest contributions.
-
-The list shows up to ten repositories outside your own account from the first 100 results per activity type. It uses creation dates for authored issues and pull requests, committer dates for commits, and the reviewed pull request’s last update as an approximation for review activity. Visibility restrictions, indexing and search limits can affect the list.
-
-Run `node tests/dashboard.cjs` alongside the other regression tests. See the [privacy policy](PRIVACY.md).
+Independent project by [@ineedhelpseriously](https://github.com/ineedhelpseriously). Unaffiliated with GitHub.

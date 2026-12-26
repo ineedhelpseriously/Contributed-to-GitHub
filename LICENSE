@@ -1,0 +1,59 @@
+Contributed to GitHub — Custom Source-Available License 1.0
+Copyright (c) 2026 ineedhelpseriously
+
+This license covers the original software, documentation and assets in
+Contributed to GitHub (the Software). It is a custom license, not the MIT
+License. Third-party components remain subject to their own licenses,
+including the Blood license reproduced in BLOOD-LICENSE.txt.
+
+1. Permission
+
+Subject to these conditions, anyone may use, inspect, run, copy, build,
+publish, distribute, sublicense and sell unmodified copies of the Software
+free of license fees. Include this entire license, attribution and third-party
+notices with all copies or substantial portions. Pass on these conditions
+without granting broader rights. Do not imply official endorsement.
+Normal settings, unaltered builds using the supplied scripts, store review,
+signing and technical packaging are permitted.
+
+2. Written approval before modification
+
+Before making any modification, even privately, notify the copyright holder
+of the proposed changes and obtain express written approval. Submit a request
+at https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues/new?template=permission.yml
+describing the scope, purpose and intended distribution. Approval must come
+from the copyright holder or an authorized representative and specifically
+cover the changes. A public approval from @ineedhelpseriously on the request
+qualifies. Silence, opening an issue, or permission to fork does not qualify.
+Only the approved changes and uses are allowed. Distribution of a modified
+version requires express written approval covering distribution.
+
+3. Claude restrictions
+
+Do not submit, upload, paste or otherwise provide any Software source code
+or compiled code to Anthropic Claude, including through Claude Code, APIs,
+agents, third-party integrations or automated repository indexing. Do not
+use Claude to create, suggest or apply modifications to the Software.
+Do not use or provide the Software, in whole or in part, for training,
+fine-tuning or otherwise updating the weights of Claude models.
+These conditions also apply to approved modifications. Approval under
+section 2 does not waive this section.
+
+4. Breach and remedies
+
+Permissions under this license terminate upon breach. Stop unauthorized
+use and distribution and remove unauthorized copies under your control.
+You are responsible for your violations to the extent provided by law.
+The copyright holder may request removal of infringing copies or listings
+from platforms and pursue remedies available under applicable law.
+Platforms and courts decide the outcome under their respective rules.
+Nothing here limits rights that applicable law makes non-waivable, rights
+independently granted under platform terms, or existing third-party rights.
+
+5. Disclaimer
+
+To the maximum extent permitted by law, the Software is provided as is,
+without any express or implied warranty, including merchantability, fitness
+for a particular purpose and noninfringement. The authors and copyright
+holders disclaim liability for claims, damages or other liability arising
+from the Software or its use, whether in contract, tort or otherwise.

@@ -1,0 +1,21 @@
+name: Request permission to modify
+description: Request written approval before making any changes.
+title: "[Permission] "
+body:
+  - type: markdown
+    attributes:
+      value: Please wait for explicit written approval before editing. Approval does not waive the Claude restrictions. This request is public. Omit secrets and private information.
+  - type: textarea
+    id: scope
+    attributes:
+      label: What would you like to change, and why?
+      description: Mention the version and files or features involved. Describe your proposal without a patch.
+    validations:
+      required: true
+  - type: textarea
+    id: distribution
+    attributes:
+      label: How will you use or distribute the result?
+      description: Include whether this is private, a proposed pull request or a separate release.
+    validations:
+      required: true
