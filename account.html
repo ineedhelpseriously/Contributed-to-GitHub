@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icons/merge-32.png"><title>Contributed to GitHub</title>
+<style>
+:root{color-scheme:light dark;font:15px/1.55 system-ui;color:light-dark(#1f2328,#f0f6fc);background:light-dark(#f6f8fa,#0d1117)}
+body{font:15px/1.55 system-ui;margin:0;min-height:100vh;display:grid;place-items:center}
+main{background:light-dark(white,#151b23);border:1px solid #848d9766;border-radius:14px;padding:32px;width:min(420px,76vw);box-shadow:0 12px 36px #0001}
+header{font-weight:600;display:flex;align-items:center;gap:10px}
+
+h1{font-size:25px;line-height:1.25;letter-spacing:-.6px;margin:26px 0 12px}
+p,footer{color:light-dark(#59636e,#b7c1cc)}
+button,.button{display:block;width:100%;box-sizing:border-box;font:600 14px system-ui;color:inherit;cursor:pointer;padding:11px;border:1px solid #848d9780;border-radius:7px;background:transparent;text-align:center;text-decoration:none;margin:10px 0}
+button:hover,.button:hover{filter:brightness(1.12);border-color:#58a6ff}
+.primary{background:#1f883d;color:white}a{color:light-dark(#0969da,#58a6ff)}
+footer{font-size:13px;margin-top:22px;border-top:1px solid #848d9755;padding-top:16px}
+output{display:block;text-align:center;font:600 26px monospace;letter-spacing:3px;padding:14px;background:#8881;border-radius:8px}
+[hidden]{display:none!important}
+</style>
+<main><header><img src="icons/merge-128.png" width="40" height="40" alt="">Contributed to GitHub</header>
+<h1>Would you like to sign in with GitHub?</h1>
+<p id="info">Guests can explore public contributions. Sign in to include activity from private repositories you and the app can access.</p>
+<button id="start" class="primary">Yes, sign in with GitHub</button>
+<div id="device" hidden><output></output>
+<a class="button primary" href="https://github.com/login/device" target="_blank" rel="noreferrer">Enter code on GitHub ↗</a></div>
+<div id="account" hidden>
+<a class="button primary" href="https://github.com/apps/contributed-to-github/installations/new" target="_blank" rel="noreferrer">Choose repositories on GitHub ↗</a>
+<a href="https://github.com/settings/installations" target="_blank" rel="noreferrer">Manage installations</a> · <a href="https://github.com/settings/apps/authorizations" target="_blank" rel="noreferrer">Manage authorizations</a>
+<button id="logout">Sign out of this extension</button></div>
+<p role="status"></p>
+<button id="guest">No, continue as guest</button>
+<footer>Sign-in lasts until the token expires or Chrome closes. You can reopen this screen from the extension icon. <a href="https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues/new?template=bug.yml" target="_blank" rel="noreferrer">Report a bug</a></footer></main>
+<script src="account.js"></script></html>
+

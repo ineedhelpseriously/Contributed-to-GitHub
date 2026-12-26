@@ -10,7 +10,7 @@ function mount() {
   if(current || !login || !list || new URLSearchParams(location.search).get('tab')!=='repositories') return;
   const frame=list.closest('#user-profile-frame') || list.parentElement;
   const host=document.createElement('div');
-  const root=host.attachShadow({mode:'open'});
+  const root=host.attachShadow({mode:'closed'});
   frame.prepend(host);
   const style=document.createElement('style');
   style.textContent='[data-better-active] > :not([data-better-host]){display:none!important}';
@@ -35,21 +35,28 @@ function mount() {
     header a{font-size:19px;font-weight:600}header small{margin-left:auto}
     summary{margin-top:6px;width:fit-content}details a{display:block;padding:5px 0}
     b{color:var(--fgColor-success,#238636);font-size:12px;margin-right:6px}
+    .notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #388bfd75;border-radius:7px;background:#388bfd14;padding:13px 16px;margin:16px 0;line-height:1.6}
+    .notice span{flex:1;min-width:180px}
+    .notice strong{display:block}
+    .notice i{font:600 13px/16px system-ui;border:2px solid var(--blue);color:var(--blue);border-radius:50%;width:20px;text-align:center;align-self:flex-start;margin-top:2px}
     #more{width:100%;margin:8px 0 20px;color:var(--blue)}
   </style>
   <nav><button id="owned" aria-pressed="true">Owned</button><button id="other" aria-pressed="false">Contributed</button></nav>
   <section hidden>
+    <div class="notice" id="session" hidden><i aria-hidden="true">i</i><span><strong></strong><div id="hint"></div></span><button id="connect"></button><button id="dismiss" aria-label="Dismiss reminder">×</button></div>
     <div class="tools">
       <input type="search" aria-label="Filter loaded repositories" placeholder="Find a loaded repository…">
       <select id="kind" aria-label="Activity type"><option value="all">All</option><option value="pulls">Pull requests</option><option value="merged">Merged PRs</option><option value="reviews">PRs reviewed</option><option value="issues">Issues</option><option value="commits">Commits</option></select>
       <select id="sort" aria-label="Sort repositories"><option value="date">Most recent</option><option value="count">Most activity</option></select>
     </div>
     <p role="status"></p><div id="results"></div><button id="more" hidden>Load more</button>
+    <p id="feedback">Found a bug? <a target="_blank" rel="noreferrer">Report it on GitHub</a></p>
   </section>`;
   const $=s=>root.querySelector(s);
   let epoch=0,revision=0,busy=false,partial=false,warning='';
   let pending=[];
   const reportUrl='https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues/new?template=bug.yml';
+  $('#feedback a').href=reportUrl;
   const records=new Map();
   function toggle(active){
     frame.toggleAttribute('data-better-active',active);
@@ -57,13 +64,32 @@ function mount() {
     $('#owned').setAttribute('aria-pressed',String(!active));
     $('#other').setAttribute('aria-pressed',String(active));
     if(active && $('section').dataset.open!=='yes'){
+      refreshAccount();
       $('#kind').value='all';
       $('#sort').value='date';
       $('input').value='';
-      reset();
     }
     $('section').dataset.open=active?'yes':'no';
   }
+  let viewer=null,check=0,dismissed=false;
+  async function refreshAccount(){
+    const id=++check;
+    epoch++; revision++;
+    records.clear();$('#results').replaceChildren();$('p').textContent='';
+    $('#session').hidden=true;
+    if($('section').hidden) return;
+    const state=await chrome.runtime.sendMessage({action:'status'});
+    if(id!==check || !host.isConnected) return;
+    if(viewer!==state.login) dismissed=false; viewer=state.login;
+    $('#session strong').textContent=viewer?'Signed in as @'+viewer:'You’re browsing as a guest';
+    $('#hint').textContent=viewer?'Only activity you and the app can access is shown.':'Sign in to include contributions from private repositories you and the app can access.';
+    $('#connect').textContent=viewer?'Manage account':'Sign in with GitHub';
+    $('#session').hidden=dismissed;
+    reset();
+  }
+  current.refresh=refreshAccount;
+  $('#dismiss').onclick=()=>{dismissed=true;$('#session').hidden=true};
+  $('#connect').onclick=e=>{if(e.isTrusted) chrome.runtime.sendMessage({action:'account',signin:!viewer})};
   $('#owned').onclick=()=>toggle(false);
   $('#other').onclick=()=>toggle(true);
   const add=(parent,tag,text)=>{
@@ -102,16 +128,21 @@ function mount() {
         if(item.merged) link.prepend(add(document.createDocumentFragment(),'b','Merged'));
       }
     }
+    $('#feedback').hidden=!order.length && !busy && !records.size && !warning && !partial && !pending.length;
     if(!order.length && !busy){
       if(term && records.size) add(out,'p','No loaded repositories match.');
       else if(!warning && !partial && !pending.length){
-        const note=add(out,'p','No public contributions found for this selection. Think we missed something? ');
-        const report=add(note,'a','Report a bug on GitHub'); report.href=reportUrl; report.target='_blank'; report.rel='noopener noreferrer';
-        note.append('.');
+        const note=add(out,'div','');
+        note.className='notice';
+        const body=add(note,'span','');
+        add(body,'strong','No matching contributions found');
+        body.append('This profile may be private, or there may be no visible contributions for the selected filter. Think we missed something? ');
+        const report=add(body,'a','Report a bug on GitHub'); report.href=reportUrl; report.target='_blank'; report.rel='noopener noreferrer';
+        body.append('.');
       }
     }
     if(!busy) $('p').textContent=[
-      order.length+' repositories shown',records.size+' public results loaded',
+      order.length+' repositories shown',records.size+(viewer?' results loaded':' public results loaded'),
       partial?'GitHub returned incomplete results':'',warning
     ].filter(Boolean).join(' · ');
   }
@@ -156,6 +187,8 @@ function mount() {
   $('input').oninput=$('#sort').onchange=render;
   $('#more').onclick=load;
 }
+chrome.runtime.onMessage.addListener(msg=>{if(msg.action==='changed') current?.refresh()});
+window.addEventListener('pageshow',e=>{if(e.persisted) current?.refresh()});
 let queued=false;
 new MutationObserver(()=>{
   if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;mount()})}
@@ -164,4 +197,5 @@ document.addEventListener('turbo:before-cache',()=>{current?.clean();current=nul
 document.addEventListener('turbo:load',mount);
 mount();
 })();
+
 
