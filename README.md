@@ -4,7 +4,7 @@
 
 Open a GitHub profile, choose **Repositories → Contributed**, and expand a project to see the work behind it. Each result links to the original commit, issue or pull request.
 
-[Try a profile after installation](https://github.com/sindresorhus?tab=repositories#contributed) · [Privacy](PRIVACY.md) · [Report a bug](https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues/new?template=bug.yml)
+[Try a profile after installation]([https://github.com/sindresorhus?tab=repositories#contributed](https://github.com/thdxr?tab=repositories)) · [Privacy](PRIVACY.md) · [Report a bug](https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues/new?template=bug.yml)
 
 ![Example of the Contributed tab with labeled activity](store/profile.png)
 
