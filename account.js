@@ -18,9 +18,29 @@ function show(login){
   $('#account').hidden=false;
   $('h1').textContent='Signed in as @'+login;
   $('#info').textContent='For private contributions, install the app on selected repositories. It requests read-only access to code, metadata, issues and pull requests. Refresh GitHub after changing access.';
-  $('#guest').textContent='Done';
+  $('#guest').hidden=true;
+  $('output').textContent='';
+  $('#continue').textContent='Continue to @'+login+'’s contributions →';
   statusLine.textContent='';
 }
+async function copyCode(){
+  const code=$('output').textContent;
+  if(!code || $('#device').hidden) return;
+  let copied=false;
+  try{
+    await navigator.clipboard.writeText(code);
+    copied=true;
+  }catch{}
+  if($('#device').hidden || $('output').textContent!==code) return;
+  $('#copy').textContent=copied?'Copy again':'Copy code';
+  statusLine.textContent=copied?'Code copied. Paste it on GitHub with Ctrl+V (⌘V on Mac).':'Automatic copying was blocked. Click Copy code or select the code and copy it manually.';
+}
+$('#copy').onclick=copyCode;
+$('#continue').onclick=async()=>{
+  const {login}=await chrome.runtime.sendMessage({action:'status'});
+  if(!login){location.replace('account.html');return}
+  location.replace('https://github.com/'+encodeURIComponent(login)+'?tab=repositories#contributed');
+};
 async function connect(){
   const id=++attempt;
   $('#start').disabled=true;
@@ -32,11 +52,12 @@ async function connect(){
     if(!d.device_code || !d.user_code) throw Error();
     $('#start').hidden=true;
     $('h1').textContent='Finish signing in on GitHub';
-    $('#info').textContent='Use this one-time code to connect your account.';
+    $('#info').textContent='Approve Contributed to GitHub, then return to this tab and select Continue. Never share your code.';
     $('#guest').textContent='Cancel and continue as guest';
     $('#device').hidden=false;
     $('output').textContent=d.user_code;
-    statusLine.textContent='Enter this code on GitHub and approve Contributed to GitHub. Keep this tab open. Never share the code.';
+    statusLine.textContent='Copying code…';
+    void copyCode();
     let delay=Math.max(d.interval||5,5)*1000+500;
     const end=Date.now()+d.expires_in*1000;
     while(Date.now()+delay<end){

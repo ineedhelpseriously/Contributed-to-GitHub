@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Contributed to GitHub",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Browse public pull requests, issues, reviews and commits grouped by repository on GitHub profiles.",
   "host_permissions": [
     "https://api.github.com/*",
@@ -25,7 +25,8 @@
   },
   "permissions": [
     "storage",
-    "alarms"
+    "alarms",
+    "clipboardWrite"
   ],
   "action": {
     "default_title": "Contributed to GitHub · Account",

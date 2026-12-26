@@ -186,6 +186,7 @@ function mount() {
   $('#kind').onchange=reset;
   $('input').oninput=$('#sort').onchange=render;
   $('#more').onclick=load;
+  if(location.hash==='#contributed') toggle(true);
 }
 chrome.runtime.onMessage.addListener(msg=>{if(msg.action==='changed') current?.refresh()});
 window.addEventListener('pageshow',e=>{if(e.persisted) current?.refresh()});
@@ -197,5 +198,3 @@ document.addEventListener('turbo:before-cache',()=>{current?.clean();current=nul
 document.addEventListener('turbo:load',mount);
 mount();
 })();
-
-

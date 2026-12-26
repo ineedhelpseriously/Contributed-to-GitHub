@@ -9,8 +9,8 @@ Search and sort apply to loaded results. Contributed opens on All, sorted by mos
 The welcome tab opens on first installation. Choose **No, continue as guest** for public data. Use the merge icon or the reminder under **Contributed** to sign in later.
 
 1. Choose **Yes, sign in with GitHub**. Keep the extension tab open.
-2. Open GitHub from the code screen and enter the code you just requested. Only approve **Contributed to GitHub**. Never share your code.
-3. Return to the extension tab. For private data, choose repositories on GitHub and refresh the profile after installation. The app requests read-only access to contents, metadata, issues and pull requests. Organization approval may be required. Signing in cannot reveal activity outside your permissions.
+2. The extension copies the one-time code to your clipboard, replacing its previous contents. It never reads your clipboard. Open GitHub from the code screen and paste with Ctrl+V or ⌘V. If copying is blocked, use **Copy code** or copy it manually. Only approve **Contributed to GitHub**. Never share your code.
+3. Return to the extension tab and choose **Continue** to open your own **Repositories → Contributed** view. For private data, choose repositories on GitHub and refresh the profile after installation. The app requests read-only access to contents, metadata, issues and pull requests. Organization approval may be required. Signing in cannot reveal activity outside your permissions.
 
 ## Privacy
 
@@ -29,4 +29,3 @@ After edits reload the extension and refresh GitHub.
 ## Feedback
 
 [Report a bug](https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues/new?template=bug.yml) or [check existing issues](https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues). Please omit private information. To propose a fix, fork the project and open a pull request describing what changed and how you tested it.
-

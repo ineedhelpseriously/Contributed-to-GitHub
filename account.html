@@ -20,14 +20,14 @@ output{display:block;text-align:center;font:600 26px monospace;letter-spacing:3p
 <h1>Would you like to sign in with GitHub?</h1>
 <p id="info">Guests can explore public contributions. Sign in to include activity from private repositories you and the app can access.</p>
 <button id="start" class="primary">Yes, sign in with GitHub</button>
-<div id="device" hidden><output></output>
+<div id="device" hidden><output></output><button id="copy">Copy code</button>
 <a class="button primary" href="https://github.com/login/device" target="_blank" rel="noreferrer">Enter code on GitHub ↗</a></div>
 <div id="account" hidden>
-<a class="button primary" href="https://github.com/apps/contributed-to-github/installations/new" target="_blank" rel="noreferrer">Choose repositories on GitHub ↗</a>
+<button class="primary" id="continue">Continue to my contributions →</button>
+<a class="button" href="https://github.com/apps/contributed-to-github/installations/new" target="_blank" rel="noreferrer">Choose repositories on GitHub ↗</a>
 <a href="https://github.com/settings/installations" target="_blank" rel="noreferrer">Manage installations</a> · <a href="https://github.com/settings/apps/authorizations" target="_blank" rel="noreferrer">Manage authorizations</a>
 <button id="logout">Sign out of this extension</button></div>
 <p role="status"></p>
 <button id="guest">No, continue as guest</button>
 <footer>Sign-in lasts until the token expires or Chrome closes. You can reopen this screen from the extension icon. <a href="https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues/new?template=bug.yml" target="_blank" rel="noreferrer">Report a bug</a></footer></main>
 <script src="account.js"></script></html>
-
