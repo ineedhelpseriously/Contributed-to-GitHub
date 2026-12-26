@@ -29,7 +29,7 @@ The welcome tab opens on first installation. Choose **No, continue as guest** fo
 
 1. Choose **Yes, sign in with GitHub**. Keep the extension tab open.
 2. The extension tries to copy the one-time code to your clipboard, replacing its previous contents. It never reads your clipboard. Open GitHub from the code screen and paste with Ctrl+V or ⌘V. If copying is blocked, use **Copy code** or copy it manually. Only approve **Contributed to GitHub**. Never share your code.
-3. Return to the extension tab and choose **Continue** to open your own **Repositories → Contributed** view. For private data, choose repositories on GitHub and refresh the profile after installation. The app requests read-only access to contents, metadata, issues and pull requests. Organization approval may be required. Signing in cannot reveal activity outside your permissions.
+3. After approval, the extension closes the GitHub device tab it opened if it is still on the device page. On the **You’re all set!** screen, choose **Continue** to open your own **Repositories → Contributed** view. For private data, choose repositories on GitHub and refresh the profile after installation. The app requests read-only access to contents, metadata, issues and pull requests. Organization approval may be required. Signing in cannot reveal activity outside your permissions.
 
 ## Privacy
 

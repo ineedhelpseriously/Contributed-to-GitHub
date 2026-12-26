@@ -15,18 +15,36 @@ button:hover,.button:hover{filter:brightness(1.12);border-color:#58a6ff}
 footer{font-size:13px;margin-top:22px;border-top:1px solid #848d9755;padding-top:16px}
 output{display:block;text-align:center;font:600 26px monospace;letter-spacing:3px;padding:14px;background:#8881;border-radius:8px}
 [hidden]{display:none!important}
+
+.tick{display:inline-block;vertical-align:middle;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+#copy .tick{display:none}
+#copy.copied .tick{display:inline-block;margin-right:5px}
+#copy.copied{background:#2da44e12;color:light-dark(#116329,#7ee787);border-color:#2da44e66}
+#success{margin-top:26px;width:48px;height:48px;border-radius:50%;background:#1f883d;color:white;display:grid;place-items:center}
+#success .tick{width:32px;height:32px}
+#success:not([hidden])+h1{margin-top:12px}
+details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600}
+button,.button{transition:background-color .2s,border-color .2s,transform .15s}
+button:active,.button:active{transform:scale(.985)}
+@media(prefers-reduced-motion:no-preference){
+  #success,#account,#device{animation:enter .28s ease-out both}
+  .tick path{stroke-dasharray:24;animation:draw .38s ease-out both}
+  @keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+  @keyframes enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){button,.button{transition:none;transform:none!important}}
 </style>
 <main><header><img src="icons/merge-128.png" width="40" height="40" alt="">Contributed to GitHub</header>
-<h1>Would you like to sign in with GitHub?</h1>
+<div id="success" hidden><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></div><h1>Would you like to sign in with GitHub?</h1>
 <p id="info">Guests can explore public contributions. Sign in to include activity from private repositories you and the app can access.</p>
 <button id="start" class="primary">Yes, sign in with GitHub</button>
-<div id="device" hidden><output></output><button id="copy">Copy code</button>
-<a class="button primary" href="https://github.com/login/device" target="_blank" rel="noreferrer">Enter code on GitHub ↗</a></div>
+<div id="device" hidden><output></output><button id="copy"><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg><span>Copy code</span></button>
+<button id="verify" class="primary">Enter code on GitHub ↗</button></div>
 <div id="account" hidden>
 <button class="primary" id="continue">Continue to my contributions →</button>
-<a class="button" href="https://github.com/apps/contributed-to-github/installations/new" target="_blank" rel="noreferrer">Choose repositories on GitHub ↗</a>
+<details><summary>Manage account and private repositories</summary><p>Choose which repositories the app can read. Access includes code, metadata, issues and pull requests. Refresh GitHub after changing access.</p><a class="button" href="https://github.com/apps/contributed-to-github/installations/new" target="_blank" rel="noreferrer">Choose repositories on GitHub ↗</a>
 <a href="https://github.com/settings/installations" target="_blank" rel="noreferrer">Manage installations</a> · <a href="https://github.com/settings/apps/authorizations" target="_blank" rel="noreferrer">Manage authorizations</a>
-<button id="logout">Sign out of this extension</button></div>
+<button id="logout">Sign out of this extension</button></details></div>
 <p role="status"></p>
 <button id="guest">No, continue as guest</button>
 <footer>Sign-in lasts until the token expires or your browser closes. You can reopen this screen from the extension icon. <a href="https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues/new?template=bug.yml" target="_blank" rel="noreferrer">Report a bug</a></footer></main>
