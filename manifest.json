@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Contributed to GitHub",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Browse public pull requests, issues, reviews and commits grouped by repository on GitHub profiles.",
   "host_permissions": [
     "https://api.github.com/*",
@@ -42,5 +42,6 @@
     "32": "icons/merge-32.png",
     "48": "icons/merge-48.png",
     "128": "icons/merge-128.png"
-  }
+  },
+  "minimum_chrome_version": "116"
 }

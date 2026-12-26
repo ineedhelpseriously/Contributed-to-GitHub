@@ -1,4 +1,6 @@
 (() => {
+const ext=globalThis.browser ?? globalThis.chrome;
+
 let current;
 function mount() {
   const list=document.querySelector('#user-repositories-list');
@@ -40,6 +42,7 @@ function mount() {
     .notice strong{display:block}
     .notice i{font:600 13px/16px system-ui;border:2px solid var(--blue);color:var(--blue);border-radius:50%;width:20px;text-align:center;align-self:flex-start;margin-top:2px}
     #more{width:100%;margin:8px 0 20px;color:var(--blue)}
+    @media(max-width:540px){.tools input{flex-basis:100%}.tools select{flex:1;min-width:0}.notice{gap:8px}}
   </style>
   <nav><button id="owned" aria-pressed="true">Owned</button><button id="other" aria-pressed="false">Contributed</button></nav>
   <section hidden>
@@ -78,7 +81,7 @@ function mount() {
     records.clear();$('#results').replaceChildren();$('p').textContent='';
     $('#session').hidden=true;
     if($('section').hidden) return;
-    const state=await chrome.runtime.sendMessage({action:'status'});
+    const state=await ext.runtime.sendMessage({action:'status'});
     if(id!==check || !host.isConnected) return;
     if(viewer!==state.login) dismissed=false; viewer=state.login;
     $('#session strong').textContent=viewer?'Signed in as @'+viewer:'You’re browsing as a guest';
@@ -89,7 +92,7 @@ function mount() {
   }
   current.refresh=refreshAccount;
   $('#dismiss').onclick=()=>{dismissed=true;$('#session').hidden=true};
-  $('#connect').onclick=e=>{if(e.isTrusted) chrome.runtime.sendMessage({action:'account',signin:!viewer})};
+  $('#connect').onclick=e=>{if(e.isTrusted) ext.runtime.sendMessage({action:'account',signin:!viewer})};
   $('#owned').onclick=()=>toggle(false);
   $('#other').onclick=()=>toggle(true);
   const add=(parent,tag,text)=>{
@@ -109,7 +112,7 @@ function mount() {
     }
     for(const items of groups.values()) items.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
     const rows=Array.from(groups,([repo,items])=>({repo,count:items.length,time:Math.floor(Date.parse(items[0].date)/1000)}));
-    const order=await chrome.runtime.sendMessage({rows,mode:$('#sort').value});
+    const order=await ext.runtime.sendMessage({rows,mode:$('#sort').value});
     if(rev!==revision) return;
     if(order.error) throw Error(order.error);
     const out=$('#results');
@@ -142,7 +145,7 @@ function mount() {
       }
     }
     if(!busy) $('p').textContent=[
-      order.length+' repositories shown',records.size+(viewer?' results loaded':' public results loaded'),
+      order.length+(order.length===1?' repository shown':' repositories shown'),records.size+(viewer?'':' public')+(records.size===1?' result loaded':' results loaded'),
       partial?'GitHub returned incomplete results':'',warning
     ].filter(Boolean).join(' · ');
   }
@@ -152,7 +155,7 @@ function mount() {
     $('#more').hidden=true;
     $('p').textContent='Searching public activity for @'+login+'…';
     const replies=await Promise.all(pending.map(async request=>{
-      try { return await chrome.runtime.sendMessage({login,...request}); }
+      try { return await ext.runtime.sendMessage({login,...request}); }
       catch(e){ return {error:e.message}; }
     }));
     if(id!==epoch) return;
@@ -188,7 +191,7 @@ function mount() {
   $('#more').onclick=load;
   if(location.hash==='#contributed') toggle(true);
 }
-chrome.runtime.onMessage.addListener(msg=>{if(msg.action==='changed') current?.refresh()});
+ext.runtime.onMessage.addListener(msg=>{if(msg.action==='changed') current?.refresh()});
 window.addEventListener('pageshow',e=>{if(e.persisted) current?.refresh()});
 let queued=false;
 new MutationObserver(()=>{

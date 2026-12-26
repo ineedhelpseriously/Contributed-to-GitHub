@@ -1,3 +1,4 @@
+const ext=globalThis.browser ?? globalThis.chrome;
 const client_id='Iv23liAWb67zMs2zgrWt';
 const $=selector=>document.querySelector(selector);
 const statusLine=$('[role=status]');
@@ -37,9 +38,12 @@ async function copyCode(){
 }
 $('#copy').onclick=copyCode;
 $('#continue').onclick=async()=>{
-  const {login}=await chrome.runtime.sendMessage({action:'status'});
+  const {login}=await ext.runtime.sendMessage({action:'status'});
   if(!login){location.replace('account.html');return}
-  location.replace('https://github.com/'+encodeURIComponent(login)+'?tab=repositories#contributed');
+  const url='https://github.com/'+encodeURIComponent(login)+'?tab=repositories#contributed';
+  const tab=await ext.tabs.getCurrent();
+  if(tab) await ext.tabs.update(tab.id,{url});
+  else location.replace(url);
 };
 async function connect(){
   const id=++attempt;
@@ -76,7 +80,7 @@ async function connect(){
       if(!r.ok) throw Error();
       const {login}=await r.json();
       if(id!==attempt || !login) return;
-      await chrome.storage.session.set({auth:{login,token:t.access_token,expires:Date.now()+1000*(t.expires_in||28800)}});
+      await ext.storage.session.set({auth:{login,token:t.access_token,expires:Date.now()+1000*(t.expires_in||28800)}});
       show(login);
       return;
     }
@@ -91,8 +95,8 @@ async function connect(){
 }
 $('#start').onclick=connect;
 $('#guest').onclick=()=>{attempt++;window.close()};
-$('#logout').onclick=async()=>{await chrome.storage.session.remove('auth');location.replace('account.html')};
-chrome.runtime.sendMessage({action:'status'}).then(({login})=>{
+$('#logout').onclick=async()=>{await ext.storage.session.remove('auth');location.replace('account.html')};
+ext.runtime.sendMessage({action:'status'}).then(({login})=>{
   if(login) show(login);
   else if(location.hash==='#signin' && !attempt) connect();
 });
