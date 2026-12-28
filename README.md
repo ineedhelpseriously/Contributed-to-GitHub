@@ -2,6 +2,8 @@
 
 **Find the projects people work on beyond the repositories they own.**
 
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/contributed-to-github/hpdhhminkmohiipcajkcmgmdmbckoenp)** · **[Install from Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/contributed-to-github/nilekidnpdpamlbnpddnanhoobidobef)**
+
 Open a GitHub profile, choose **Repositories → Contributed**, and expand a project to see the work behind it. Each result links to the original commit, issue or pull request.
 
 [Try a profile after installation](https://github.com/thdxr?tab=repositories) · [Privacy](PRIVACY.md) · [Report a bug](https://github.com/ineedhelpseriously/Contributed-to-GitHub/issues/new?template=bug.yml)
